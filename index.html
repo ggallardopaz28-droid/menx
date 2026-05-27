@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Postres — La Dulce Tentación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --caramel: #c8833b;
+      --dark-choc: #2b1a0e;
+      --mid-choc: #5c3317;
+      --blush: #e8b89a;
+      --gold: #d4a84b;
+      --text: #1e0f05;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--dark-choc);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 110%, #c8833b55 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 20%, #5c331733 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.05;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.55s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--caramel);
+    }
+
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--blush);
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--blush);
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .scroll-hint span {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--caramel), transparent);
+      animation: grow 1.5s 1.5s infinite;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark-choc);
+      border-bottom: 1px solid #ffffff12;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--blush);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* ── SECTIONS ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header::before,
+    .section-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--caramel), transparent);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-style: italic;
+      color: var(--mid-choc);
+      white-space: nowrap;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px #00000010;
+      transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px #00000020;
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      background: var(--blush);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Illustrated placeholder per category */
+    .card-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #f9e4cc 0%, #f0c99a 100%);
+      user-select: none;
+    }
+
+    .card-body { padding: 1.5rem 1.6rem 1.8rem; }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--dark-choc);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #7a5a42;
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--caramel);
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.3em 0.8em;
+      border-radius: 2px;
+      background: var(--cream);
+      color: var(--mid-choc);
+      border: 1px solid var(--blush);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-choc);
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--blush);
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    footer strong {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes grow {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+      50%       { transform: scaleY(1);   opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { gap: 1.5rem; flex-wrap: wrap; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header>
+  <div class="grain"></div>
+  <p class="hero-tag">Pastelería artesanal</p>
+  <h1>La Dulce<br/><em>Tentación</em></h1>
+  <p class="hero-sub">Delicias hechas con amor, cocoa y mucha mantequilla</p>
+  <div class="scroll-hint">
+    <p>Descubre</p>
+    <span></span>
+  </div>
+</header>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#clasicos">Clásicos</a>
+  <a href="#helados">Helados</a>
+  <a href="#pasteles">Pasteles</a>
+  <a href="#especiales">Especiales</a>
+</nav>
+
+<!-- ══════════ CLÁSICOS ══════════ -->
+<section id="clasicos">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Clásicos de Siempre</h2>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder">🍮</div>
+        <div class="card-body">
+          <h3 class="card-name">Flan de Vainilla</h3>
+          <p class="card-desc">Cremoso flan artesanal bañado en caramelo dorado, con esencia pura de vainilla de Madagascar.</p>
+          <div class="card-footer">
+            <span class="price">$3.50</span>
+            <span class="badge">Signature</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🍮</div>
+        <div class="card-body">
+          <h3 class="card-name">Arroz con Leche</h3>
+          <p class="card-desc">Receta tradicional con leche entera, canela en rama y ralladura de limón. Servido frío o tibio.</p>
+          <div class="card-footer">
+            <span class="price">$2.80</span>
+            <span class="badge">Casero</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🍰</div>
+        <div class="card-body">
+          <h3 class="card-name">Tres Leches</h3>
+          <p class="card-desc">Bizcocho esponjoso empapado en mezcla de tres leches, cubierto con crema batida y cerezas.</p>
+          <div class="card-footer">
+            <span class="price">$4.20</span>
+            <span class="badge">Popular</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ HELADOS ══════════ -->
+<section id="helados">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Helados & Sorbetes</h2>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder">🍦</div>
+        <div class="card-body">
+          <h3 class="card-name">Helado de Mango</h3>
+          <p class="card-desc">Helado artesanal con mango ecuatoriano fresco, sin colorantes ni conservantes. Pura fruta.</p>
+          <div class="card-footer">
+            <span class="price">$3.00</span>
+            <span class="badge">Natural</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🍨</div>
+        <div class="card-body">
+          <h3 class="card-name">Sorbete de Maracuyá</h3>
+          <p class="card-desc">Refrescante y ácido. Perfecto equilibrio entre el dulce y el carácter tropical de la fruta.</p>
+          <div class="card-footer">
+            <span class="price">$2.90</span>
+            <span class="badge">Vegano</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🍫</div>
+        <div class="card-body">
+          <h3 class="card-name">Gelato de Chocolate</h3>
+          <p class="card-desc">Elaborado con cacao fino de aroma ecuatoriano al 70%. Denso, intenso y absolutamente adictivo.</p>
+          <div class="card-footer">
+            <span class="price">$3.50</span>
+            <span class="badge">Premium</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ PASTELES ══════════ -->
+<section id="pasteles">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Pasteles & Tartas</h2>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder">🎂</div>
+        <div class="card-body">
+          <h3 class="card-name">Tarta de Frutos Rojos</h3>
+          <p class="card-desc">Base de masa sablée, crema pastelera suave y una generosa cubierta de fresas, frambuesas y arándanos.</p>
+          <div class="card-footer">
+            <span class="price">$5.80</span>
+            <span class="badge">Temporada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🎂</div>
+        <div class="card-body">
+          <h3 class="card-name">Cheesecake NY</h3>
+          <p class="card-desc">Clásico estilo Nueva York con queso crema, base de galleta y coulis de frutos del bosque.</p>
+          <div class="card-footer">
+            <span class="price">$5.50</span>
+            <span class="badge">Favorito</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🍰</div>
+        <div class="card-body">
+          <h3 class="card-name">Pastel de Zanahoria</h3>
+          <p class="card-desc">Húmedo y especiado, con frosting de queso crema y nueces tostadas. Una receta que nunca falla.</p>
+          <div class="card-footer">
+            <span class="price">$4.70</span>
+            <span class="badge">Casero</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ ESPECIALES ══════════ -->
+<section id="especiales">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Especiales del Chef</h2>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder">✨</div>
+        <div class="card-body">
+          <h3 class="card-name">Fondant de Chocolate</h3>
+          <p class="card-desc">Corazón líquido de chocolate oscuro, servido con bola de helado de vainilla y polvo de oro.</p>
+          <div class="card-footer">
+            <span class="price">$6.50</span>
+            <span class="badge">Chef's Pick</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🌹</div>
+        <div class="card-body">
+          <h3 class="card-name">Panna Cotta de Rosas</h3>
+          <p class="card-desc">Delicada y perfumada, con agua de rosas orgánicas y jarabe de hibisco. Una experiencia floral.</p>
+          <div class="card-footer">
+            <span class="price">$5.90</span>
+            <span class="badge">Exclusivo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder">🍵</div>
+        <div class="card-body">
+          <h3 class="card-name">Mousse de Matcha</h3>
+          <p class="card-desc">Mousse ligero con matcha ceremonial japonés, base de brownie y crumble de avellanas.</p>
+          <div class="card-footer">
+            <span class="price">$6.00</span>
+            <span class="badge">Nuevo</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p><strong>La Dulce Tentación</strong></p>
+  <p style="margin-top:0.6rem;">Guayaquil, Ecuador &nbsp;·&nbsp; Abierto todos los días 10:00–21:00</p>
+  <p style="margin-top:0.3rem; font-size:0.8rem; opacity:0.6;">Todos los precios incluyen IVA · Elaboración artesanal diaria</p>
+</footer>
+
+</body>
+</html>
